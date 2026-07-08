@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetris Bomb - Pastel Edition</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Menu overlay styles */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(135deg, #f7e1e1, #e3f6f5, #fef6e4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+    
+    .overlay-content {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 60px 80px;
+      border-radius: 25px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      animation: fadeIn 0.5s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    
+    .overlay-title {
+      font-size: 4rem;
+      font-weight: 900;
+      letter-spacing: 8px;
+      margin-bottom: 50px;
+      background: linear-gradient(135deg, #b8c1ec, #cdb4db, #e0b0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(2px 2px 4px rgba(180, 147, 247, 0.3));
+    }
+    
+    .overlay-button {
+      display: block;
+      width: 280px;
+      margin: 20px auto;
+      padding: 18px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, #a0c4ff, #9bf6ff);
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(160, 196, 255, 0.4);
+      transition: all 0.3s;
+      letter-spacing: 3px;
+    }
+    
+    .overlay-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(160, 196, 255, 0.6);
+    }
+    
+    .info-text {
+      text-align: left;
+      font-size: 1.15rem;
+      color: #555;
+      line-height: 2;
+      margin: 30px 0;
+      max-width: 500px;
+    }
+    
+    .info-text strong {
+      color: #b8a1ff;
+      font-size: 1.3rem;
+      display: block;
+      margin-top: 15px;
+    }
+    
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- MAIN MENU -->
+  <div id="mainMenuOverlay" class="overlay">
+    <div class="overlay-content">
+      <div class="overlay-title">TETRIS</div>
+      <button class="overlay-button" onclick="showGame()">START GAME</button>
+      <button class="overlay-button" onclick="showInfo()">HOW TO PLAY</button>
+    </div>
+  </div>
+
+  <!-- INFO SCREEN -->
+  <div id="infoOverlay" class="overlay hidden">
+    <div class="overlay-content">
+      <div class="overlay-title" style="font-size: 2.5rem;">HOW TO PLAY</div>
+      <div class="info-text">
+        <strong> Controls</strong>
+        ← → Move left/right<br>
+        ↑ Rotate piece<br>
+        ↓ Soft drop<br>
+        SPACE Hard drop<br>
+        
+        <strong>Scoring</strong>
+        Clear lines to earn points!<br>
+        Every 30 points: Bomb appears 💣<br>
+        Bomb clears 3×3 area (+20 pts)
+      </div>
+      <button class="overlay-button" onclick="backToMenu()">BACK TO MENU</button>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="gameScreen" class="game-container hidden">
+    <h1 class="tetris-logo">TETRIS</h1>
+    <div class="canvas-wrapper">
+      <canvas id="tetris" width="300" height="600"></canvas>
+      <div>
+        <h3>Next Piece:</h3>
+        <canvas id="next" width="120" height="120"></canvas>
+        <h3>Score: <span id="score">0</span></h3>
+        <button id="startBtn">Restart</button>
+        <button id="pauseBtn">Pause</button>
+        <button onclick="backToMenu()" style="background-color: #ffadad; margin-top: 20px;">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="tetris.js"></script>
+</body>
+</html>
